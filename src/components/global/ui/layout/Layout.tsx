@@ -1,17 +1,19 @@
-import type { ReactNode } from "react"
-import { Header } from "./Header"
-import { Content } from "./Content"
+import type { ReactNode } from "react";
+import { Header } from "./Header";
+import { Content } from "./Content";
+import { Footer } from "./Footer";
 
 interface LayoutProps {
-    children: ReactNode
-    className?: string
+    children: ReactNode;
+    className?: string;
 }
 
 type LayoutComponent = {
-    (props: LayoutProps): ReactNode
-    Header: typeof Header
-    Content: typeof Content
-}
+    (props: LayoutProps): ReactNode;
+    Header: typeof Header;
+    Content: typeof Content;
+    Footer: typeof Footer;
+};
 
 export const Layout: LayoutComponent = ({
     children,
@@ -23,8 +25,9 @@ export const Layout: LayoutComponent = ({
         >
             {children}
         </div>
-    )
-}
+    );
+};
 
-Layout.Header = Header
-Layout.Content = Content
+Layout.Header = Header;
+Layout.Content = Content;
+Layout.Footer = Footer;

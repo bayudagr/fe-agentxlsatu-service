@@ -33,10 +33,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
-    @media (max-width: 1024px) {
-        font-size: 16px;
-    }
-
     --background: oklch(1 0 0);
 
     --foreground: oklch(0.145 0 0);
@@ -142,7 +138,7 @@ h1,
 h2 {
     font-family: var(--heading);
     font-weight: 500;
-    color: var(--text-h);
+    /* color: var(--text-h); */
 }
 
 h1 {
@@ -223,6 +219,7 @@ code {
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+    --breakpoint-xs: 480px;
 }
 
 .dark {
