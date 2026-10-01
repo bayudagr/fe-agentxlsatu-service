@@ -9,10 +9,6 @@ interface HeroProps {
 }
 
 export function Hero({ scrollToPackages }: HeroProps) {
-    const whatsappUrl = `https://wa.me/6285776059613?text=${encodeURIComponent(
-        "Halo, saya ingin bertanya tentang paket yang Anda tawarkan.",
-    )}`;
-
     return (
         <section className="relative overflow-hidden">
             {/* Background */}

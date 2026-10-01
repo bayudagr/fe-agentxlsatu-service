@@ -1,6 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "lib/shadcn/ui/card";
 import { Badge } from "lib/shadcn/ui/badge";
-import { Check } from "lucide-react";
 import type { JSX } from "react/jsx-runtime";
 import { PiDevices } from "react-icons/pi";
 import { TbRouter } from "react-icons/tb";
