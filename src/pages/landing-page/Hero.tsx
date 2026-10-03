@@ -10,13 +10,13 @@ interface HeroProps {
 
 export function Hero({ scrollToPackages }: HeroProps) {
     return (
-        <section className="relative overflow-hidden">
+        <section className="relative overflow-hidden bg-main-color">
             {/* Background */}
             <div className="absolute inset-0 -z-10 bg-background">
                 <div className="absolute left-1/2 top-0 h-[500px] w-[800px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
             </div>
 
-            <div className="mx-auto flex items-center px-6 py-20 lg:px-8 bg-main-color">
+            <div className="container mx-auto flex items-center px-6 py-20 lg:px-8">
                 <div className="grid w-full items-center gap-16 lg:grid-cols-2">
                     {/* Content */}
                     <div className="max-w-2xl">
