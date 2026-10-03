@@ -1,4 +1,5 @@
 import WhatsAppContact from "components/global/ui/contact/WhatsappContact";
+import { getWhatsappNumber } from "src/helpers/utility";
 
 const Footer = () => {
     return (
@@ -27,7 +28,9 @@ const Footer = () => {
                     </span>
                     <div>
                         <WhatsAppContact
-                            phone="+6285776059613"
+                            phone={getWhatsappNumber(
+                                import.meta.env.VITE_WHATSAPP_NUMBER,
+                            )}
                             name="Andre"
                             message="Halo, saya ingin bertanya tentang paket yang Anda tawarkan."
                         />
