@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom"
-import logo from "assets/image/xlsatu-logo.webp"
+import { Link } from "react-router-dom";
+import logo from "assets/image/xlsatu-logo.webp";
 
 const Header = () => {
     return (
@@ -17,7 +17,7 @@ const Header = () => {
                 </div>
             </Link>
         </div>
-    )
-}
+    );
+};
 
-export default Header
+export default Header;

@@ -31,7 +31,10 @@ const Footer = () => {
                             phone={getWhatsappNumber(
                                 import.meta.env.VITE_WHATSAPP_NUMBER,
                             )}
-                            name="Andre"
+                            name={
+                                import.meta.env.VITE_ADMIN_NAME ||
+                                "Administrator"
+                            }
                             message="Halo, saya ingin bertanya tentang paket yang Anda tawarkan."
                         />
                     </div>
