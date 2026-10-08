@@ -1,6 +1,7 @@
 import { Button } from "lib/shadcn/ui/button";
 import { ArrowRight, Phone } from "lucide-react";
 import { getWhatsappUrl } from "src/helpers/utility";
+import ContactDialog from "./components/ContactDialog";
 // import banner from "assets/image/hero-promo.jpeg"
 // import banner2 from "assets/image/hero-promo2.jpeg"
 
@@ -49,64 +50,30 @@ export function Hero({ scrollToPackages }: HeroProps) {
                                 <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" />
                             </Button>
 
-                            <Button
-                                size="lg"
-                                variant="outline"
-                                className="group hover:bg-[var(--cl-secondary-color)] hover:text-white"
-                                onClick={() =>
+                            <ContactDialog
+                                trigger={
+                                    <Button
+                                        size="lg"
+                                        variant="outline"
+                                        className="group hover:bg-[var(--cl-secondary-color)] hover:text-white"
+                                    >
+                                        <Phone className="mr-2 size-4 fill-current" />
+                                        Hubungi kami
+                                    </Button>
+                                }
+                                onOk={(custName) =>
                                     window.open(
                                         getWhatsappUrl(
                                             undefined,
-                                            "Halo, saya ingin bertanya tentang paket yang Anda tawarkan.",
+                                            `Halo ${import.meta.env.VITE_ADMIN_NAME}, saya ${custName} ingin bertanya tentang paket yang Anda tawarkan.`,
                                         ),
                                         "_blank",
                                     )
                                 }
-                            >
-                                <Phone className="mr-2 size-4 fill-current" />
-                                Hubungi kami
-                            </Button>
+                                okText="Hubungi kami"
+                            />
                         </div>
-
-                        {/* <div className="mt-8 flex items-center gap-4 text-sm text-muted-foreground">
-                            <div className="flex -space-x-2">
-                                {["A", "B", "C", "D"].map((item) => (
-                                    <div
-                                        key={item}
-                                        className="flex size-8 items-center justify-center rounded-full border-2 border-background bg-muted text-xs font-medium"
-                                    >
-                                        {item}
-                                    </div>
-                                ))}
-                            </div>
-
-                            <span>
-                                Trusted by{" "}
-                                <strong className="text-foreground">
-                                    10,000+
-                                </strong>{" "}
-                                users
-                            </span>
-                        </div> */}
                     </div>
-
-                    {/* <div className="relative w-fit align-center">
-                        <div className="relative border bg-card p-2 shadow-2xl">
-                            <img
-                                src={banner}
-                                alt="promo"
-                                className="max-h-[450px]"
-                            />
-                            <img
-                                src={banner2}
-                                alt="promo"
-                                className="max-h-[450px]"
-                            />
-                        </div>
-
-                        <div className="absolute -right-6 -top-6 -z-10 size-24 rounded-full bg-primary/20 blur-2xl" />
-                        <div className="absolute -bottom-8 -left-8 -z-10 size-32 rounded-full bg-primary/10 blur-3xl" />
-                    </div> */}
                 </div>
             </div>
         </section>

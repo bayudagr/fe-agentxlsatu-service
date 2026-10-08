@@ -1,5 +1,8 @@
 import WhatsAppContact from "components/global/ui/contact/WhatsappContact";
-import { getWhatsappNumber } from "src/helpers/utility";
+import { getWhatsappNumber, getWhatsappUrl } from "src/helpers/utility";
+import ContactDialog from "./components/ContactDialog";
+import { FaWhatsapp } from "react-icons/fa";
+import { Button } from "lib/shadcn/ui/button";
 
 const Footer = () => {
     return (
@@ -27,15 +30,31 @@ const Footer = () => {
                         informasi kontak yang tersedia di bawah ini.
                     </span>
                     <div>
-                        <WhatsAppContact
-                            phone={getWhatsappNumber(
-                                import.meta.env.VITE_WHATSAPP_NUMBER,
-                            )}
-                            name={
-                                import.meta.env.VITE_ADMIN_NAME ||
-                                "Administrator"
+                        <ContactDialog
+                            trigger={
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    className="group px-6 hover:bg-slate-900 cursor-pointer"
+                                >
+                                    <FaWhatsapp className="h-6 w-6 text-green-500" />
+                                    <div className="flex flex-col items-start">
+                                        <span className="font-medium text-foreground group-hover:text-white">
+                                            {import.meta.env.VITE_ADMIN_NAME}
+                                        </span>
+                                    </div>
+                                </Button>
                             }
-                            message="Halo, saya ingin bertanya tentang paket yang Anda tawarkan."
+                            onOk={(custName) =>
+                                window.open(
+                                    getWhatsappUrl(
+                                        undefined,
+                                        `Halo ${import.meta.env.VITE_ADMIN_NAME}, saya ${custName} ingin bertanya tentang paket yang Anda tawarkan.`,
+                                    ),
+                                    "_blank",
+                                )
+                            }
+                            okText="Hubungi kami"
                         />
                     </div>
                 </div>

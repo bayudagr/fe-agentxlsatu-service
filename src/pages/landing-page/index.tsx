@@ -23,7 +23,7 @@ const LandingPage = () => {
             </Layout.Header>
             <Layout.Content>
                 <Hero scrollToPackages={scrollToPackages} />
-                <Promo />
+                {/* <Promo /> */}
                 <PackageList ref={packageRef} />
             </Layout.Content>
             <Layout.Footer>
