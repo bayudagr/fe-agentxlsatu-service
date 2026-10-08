@@ -4,6 +4,7 @@ import Header from "./Header";
 import PackageList from "./PackageList";
 import Footer from "./Footer";
 import { useRef } from "react";
+import Promo from "./Promo";
 
 const LandingPage = () => {
     const packageRef = useRef<HTMLDivElement>(null);
@@ -22,6 +23,7 @@ const LandingPage = () => {
             </Layout.Header>
             <Layout.Content>
                 <Hero scrollToPackages={scrollToPackages} />
+                <Promo />
                 <PackageList ref={packageRef} />
             </Layout.Content>
             <Layout.Footer>

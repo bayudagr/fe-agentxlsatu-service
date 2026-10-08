@@ -20,9 +20,7 @@ export const Layout: LayoutComponent = ({
     className,
 }: LayoutProps) => {
     return (
-        <div
-            className={`flex min-h-screen min-w-screen flex-col ${className ?? ""}`}
-        >
+        <div className={`flex w-screen flex-col ${className ?? ""}`}>
             {children}
         </div>
     );
