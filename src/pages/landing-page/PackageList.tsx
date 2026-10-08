@@ -27,6 +27,7 @@ type Package = {
     price: number;
     features: PiDevices[];
     tags: string[];
+    period: number;
     popular?: boolean;
 };
 
@@ -47,6 +48,7 @@ const packages: Package[] = [
             },
         ],
         tags: ["Browsing", "Sosial Media", "Streaming"],
+        period: 1,
         popular: true,
     },
     {
@@ -65,6 +67,7 @@ const packages: Package[] = [
             },
         ],
         tags: ["Browsing", "Sosial Media"],
+        period: 4,
     },
     {
         name: "Pay 3 Get 4 (100)",
@@ -82,6 +85,7 @@ const packages: Package[] = [
             },
         ],
         tags: ["Browsing", "Sosial Media", "Streaming"],
+        period: 4,
     },
     {
         name: "Smart",
@@ -104,6 +108,7 @@ const packages: Package[] = [
         ],
         tags: ["Browsing", "Sosial Media", "Streaming HD"],
         popular: true,
+        period: 1,
     },
     {
         name: "Family",
@@ -125,6 +130,7 @@ const packages: Package[] = [
             },
         ],
         tags: ["Browsing", "Sosial Media", "Streaming HD"],
+        period: 1,
     },
     {
         name: "Superuser",
@@ -147,6 +153,7 @@ const packages: Package[] = [
             },
         ],
         tags: ["Browsing", "Sosial Media", "Streaming HD (4K)"],
+        period: 1,
     },
     {
         name: "Ultra",
@@ -174,6 +181,7 @@ const packages: Package[] = [
             "Streaming HD (4K)",
             "Video Conference",
         ],
+        period: 1,
     },
     {
         name: "Extreme",
@@ -201,6 +209,7 @@ const packages: Package[] = [
             "Streaming HD (4K)",
             "Video Conference",
         ],
+        period: 1,
     },
 ];
 
@@ -386,7 +395,7 @@ export default function PackageList({ ref }: PackageListProps) {
                                             {` Rp${formatNumber(pkg.price + pkg.price * 0.11)},-`}
                                         </span>
                                         <span className="text-sm text-muted-foreground">
-                                            /bulan
+                                            {`/${pkg.period > 1 ? `${pkg.period} ` : ""}bulan`}
                                         </span>
                                     </div>
                                 </div>
