@@ -4,7 +4,6 @@ import Header from "./Header";
 import PackageList from "./PackageList";
 import Footer from "./Footer";
 import { useRef } from "react";
-import Promo from "./Promo";
 
 const LandingPage = () => {
     const packageRef = useRef<HTMLDivElement>(null);

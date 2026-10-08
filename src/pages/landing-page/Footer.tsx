@@ -1,5 +1,4 @@
-import WhatsAppContact from "components/global/ui/contact/WhatsappContact";
-import { getWhatsappNumber, getWhatsappUrl } from "src/helpers/utility";
+import { getWhatsappUrl } from "src/helpers/utility";
 import ContactDialog from "./components/ContactDialog";
 import { FaWhatsapp } from "react-icons/fa";
 import { Button } from "lib/shadcn/ui/button";
